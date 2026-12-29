@@ -129,7 +129,7 @@ Two checks, and they are not the same strength:
 | Check | Runs | Proves |
 |---|---|---|
 | `gate:contract-drift` | statically, on every structure rung | the comparison is wired up: every E2E config of the API passes `contract: './src/contract/contract.ts'` to `e2eConfig`; every `@Route` matches a `defineRoute` by method and path, in its audience |
-| the E2E setup | before any case of `test:e2e` (the API a pull request starts) and of every stage run | the OpenAPI the API under test publishes equals the contract on each item of the law, over the contract `apps/api/src/contract/contract.ts` assembles — or the run does not start |
+| the E2E setup | before any case of `test:e2e:smoke` and `test:e2e` (the API a pull request and the Nightly start) and of every stage run | the OpenAPI the API under test publishes equals the contract on each item of the law, over the contract `apps/api/src/contract/contract.ts` assembles — or the run does not start |
 
 **The gate does not compare the API with the contract.** It reads files, and the
 shape of a response only exists once the API runs. A green gate says the

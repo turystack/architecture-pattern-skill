@@ -100,10 +100,13 @@ production, and in ways that are hard to reproduce.
 pnpm test               unit and database cases: the database cases on a
                         disposable database the run creates on a local server,
                         each file on a copy, each case rolled back
-pnpm test:e2e           the E2E suite on the local target: the app started on a
-                        disposable database, every case, in every pull request
-pnpm test:smoke         the same suite against a stage over HTTP: the critical
-                        cases, after every deploy
+pnpm test:e2e:smoke     the E2E suite on the local target: the app started on a
+                        disposable database, only the most critical cases, in
+                        every pull request
+pnpm test:e2e           the same suite on the local target: every case, every
+                        night
+pnpm test:smoke         the same suite against a stage over HTTP: the most
+                        critical cases, after every deploy
 pnpm test:e2e:full      the same suite against a stage over HTTP: every case,
                         every night
 ```
