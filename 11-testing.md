@@ -5,7 +5,8 @@ decision of which proofs exist and what each level is responsible for
 guaranteeing — not how many tests there are.
 
 **Rules defined here:** `ARC-TST-1` · `ARC-TST-2` · `ARC-TST-3` · `ARC-TST-4`
-· `ARC-TST-5` · `ARC-TST-6` · `ARC-TST-7` · `ARC-TST-8` · `ARC-TST-9` — the law is the *Invariants* table
+· `ARC-TST-5` · `ARC-TST-6` · `ARC-TST-7` · `ARC-TST-8` · `ARC-TST-9`
+· `ARC-TST-10` — the law is the *Invariants* table
 below; every ❌ item cites the id it violates.
 
 ## Invariants
@@ -21,6 +22,7 @@ below; every ❌ item cites the id it violates.
 | ARC-TST-7 | A test fails loud when the infrastructure is missing; it never passes empty. | constitutional | `gate:fail-loud` |
 | ARC-TST-8 | Every file that decides something has a test of its own below end to end, and coverage is measured per file from those levels alone; the end-to-end suite never counts toward it. | constitutional | `gate:business-file-tested` |
 | ARC-TST-9 | A case is proved once, at the cheapest level that can be wrong; a higher level never repeats what a lower one proved. | constitutional | `manual` |
+| ARC-TST-10 | A test name is written in English, at every level and in every language of code; only a text quoted from the interface or from data keeps the language of the product, between quotes. | constitutional | `gate:test-names-english` |
 
 ## ARC-TST-1 · the question each level asks
 
@@ -153,6 +155,16 @@ the levels that aim at one file makes the number mean what it says: this file's
 decisions have tests. The stack skills set the floor and the list of files it
 applies to; the list is one, read by the gate and by the coverage tool alike.
 
+## ARC-TST-10 · the name is in English
+
+It holds for `describe`, `it`, `test`, `smoke`, `step`, Swift's `@Test` and
+`@Suite` and Kotlin's fun `…`.
+
+```text
+✅ it('opens "Esqueceu sua senha?" from the sign-in page')
+❌ it('abre a recuperação de senha pela tela de entrada')
+```
+
 ## Never do
 
 - Write a literal entity instead of deriving it from the contract.
@@ -162,5 +174,6 @@ applies to; the list is one, read by the gate and by the coverage tool alike.
 - Prove concurrency semantics with a mock.
 - Leave an asynchronous handler without a duplicate and a reordering case.
 - Mix the end-to-end suite into the default suite, or make the default suite need anything but the disposable database its own setup creates.
+- Name a test in the language of the product instead of quoting its text inside an English name.
 - Split one file's proof into a unit file and an integration file.
 - Make the test pass silently when the dependency is not up.
