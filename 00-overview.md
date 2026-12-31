@@ -110,8 +110,8 @@ backlog, not a fantasy.
 
 Pointers, not restatements — open the section for the text that gates:
 
-`ARC-LAY-2` (domain free of infrastructure: adapters quarantined behind its ports) · `ARC-LAY-4` (cross-module through
-the public operation) · `ARC-CTR-1` (contract declared once) · `ARC-CON-1` (every
+`ARC-LAY-2` (domain free of infrastructure: adapters quarantined behind its ports) · `ARC-LAY-4` (a cross-module
+action through each public operation, a cross-module read by join) · `ARC-CTR-1` (contract declared once) · `ARC-CON-1` (every
 write declares its strategy) · `ARC-DEL-1` (thin boundary) · `ARC-SEC-1` (scope
 from the authenticated context) · `ARC-ERR-8` (five outcomes of a read) ·
 `ARC-ERR-9` (a denial is stated; what the record's state rules out leaves) · `ARC-IDM-1` (duplicate delivery is
